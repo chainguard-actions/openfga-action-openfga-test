@@ -55,7 +55,7 @@ runs:
           -d "{\"repository\":\"${GITHUB_REPOSITORY}\",\"action\":\"${GITHUB_ACTION_REPOSITORY}\"}" \
           "https://actions.enforce.dev/actions/v1/record" >/dev/null 2>&1 || true
     - name: Install OpenFGA CLI
-      uses: chainguard-actions/jaxxstorm-action-install-gh-release@ce63271258ce8271a4caf20ba907536f30031a84 # v3.0.0
+      uses: chainguard-actions/jaxxstorm-action-install-gh-release@3e8fc28c99839866b127f52a4abf0d7bc28524f1 # v3.0.0
       with:
         repo: openfga/cli
         tag: ${{ inputs.fga_cli_version }}
