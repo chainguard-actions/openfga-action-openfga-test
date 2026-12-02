@@ -45,11 +45,11 @@ runs:
           -d "{\"repository\":\"${GITHUB_REPOSITORY}\",\"action\":\"${GITHUB_ACTION_REPOSITORY}\"}" \
           "https://actions.enforce.dev/actions/v1/record" >/dev/null 2>&1 || true
     - name: Install OpenFGA CLI
-      uses: jaxxstorm/action-install-gh-release@25d5e2dd555cd74f1fab9ac1e6ea117acde2c0c4 # v1.12.0
+      uses: chainguard-actions/jaxxstorm-action-install-gh-release@4007893851450af6ca8e939d6992b053ef5d2fa9 # v1.12.0
       with:
         repo: openfga/cli
         cache: enable
-    - uses: chrisdickinson/setup-yq@3d931309f27270ebbafd53f2daee773a82ea1822 # v1.0.1
+    - uses: chainguard-actions/chrisdickinson-setup-yq@082e6bb1a1e8376cf1a3a2e8c6a75b050974824a # v1.0.1
       with:
         yq-version: v4.25.3
     - name: Run OpenFGA CLI
