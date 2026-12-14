@@ -3,6 +3,7 @@ description: 'Github Action for testing your OpenFGA Authorization Model'
 branding:
   icon: 'align-center'
   color: 'green'
+
 inputs:
   test_path:
     description: 'Path to the test file or folder'
@@ -28,6 +29,7 @@ inputs:
     description: 'Version tag of openfga/cli to use'
     required: false
     default: latest
+
 runs:
   using: composite
   steps:
@@ -65,7 +67,7 @@ runs:
         INPUT_FGA_SERVER_STORE_ID: ${{ inputs.fga_server_store_id }}
         INPUT_TEST_PATH: ${{ inputs.test_path }}
         INPUT_TEST_FILES_PATTERN: ${{ inputs.test_files_pattern }}
-      run: |-
+      run: |
         while IFS= read -r -d '' test_file
         do
           ((test_files_count+=1))
@@ -79,7 +81,6 @@ runs:
             test_file_without_model=mktemp
             yq 'del(.model_file, .model)' "${test_file}" > "${test_file_without_model}"
             fga model test \
-              ${fga_server_opts} \
               --api-url "$INPUT_FGA_SERVER_URL" \
               --store-id "$INPUT_FGA_SERVER_STORE_ID" \
               ${fga_token:+--api-token "$fga_token"} \
