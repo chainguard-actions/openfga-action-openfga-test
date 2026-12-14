@@ -3,6 +3,7 @@ description: 'Github Action for testing your OpenFGA Authorization Model'
 branding:
   icon: 'align-center'
   color: 'green'
+
 inputs:
   test_path:
     description: 'Path to the test file or folder'
@@ -32,6 +33,7 @@ inputs:
     description: 'Enable OpenFGA cli --allow-external-files flag.'
     required: false
     default: false
+
 runs:
   using: composite
   steps:
@@ -70,7 +72,7 @@ runs:
         FGA_API_TOKEN: ${{ inputs.fga_api_token }}
         TEST_PATH: ${{ inputs.test_path }}
         TEST_FILES_PATTERN: ${{ inputs.test_files_pattern }}
-      run: |-
+      run: |
         while IFS= read -r -d '' test_file
         do
           ((test_files_count+=1))
@@ -82,7 +84,8 @@ runs:
 
           if [[ -z "$FGA_SERVER_URL" ]]; then
             echo "Running FGA test file ${test_file}"
-            fga model test ${allow_external_files:+"$allow_external_files"} --tests "${test_file}"
+            # shellcheck disable=SC2086
+            fga model test $allow_external_files --tests "${test_file}"
           else
             echo "Running FGA test file ${test_file} against OpenFGA server $FGA_SERVER_URL"
             fga_token="$FGA_API_TOKEN"
@@ -92,7 +95,7 @@ runs:
             trap 'rm -f "${test_file_without_model}"' EXIT
             yq 'del(.model_file, .model)' -- "${test_file}" > "${test_file_without_model}"
             fga model test \
-              ${allow_external_files:+"$allow_external_files"} \
+              $allow_external_files \
               --api-url "$FGA_SERVER_URL" \
               --store-id "$FGA_SERVER_STORE_ID" \
               ${fga_token:+--api-token "$fga_token"} \
